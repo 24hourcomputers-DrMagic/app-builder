@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loading app…</title>
+<style>body{margin:0;font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif;display:grid;place-items:center;min-height:100vh;background:#0a0a0b;color:#d7dbe2;text-align:center}a{color:#2dd4bf}</style>
+</head>
+<body>
+<p id="msg">Loading your app…</p>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/generator.js"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get("id"), p = id && window.AB_STORE.get(id);
+  if (!p || p.status !== "built") { document.getElementById("msg").innerHTML = "This app isn't in this browser.<br><br><a href=\"./\">Open App Builder</a>"; return; }
+  window.AB_GEN.html(p, "preview").then(function (h) { document.open(); document.write(h); document.close(); })
+    .catch(function (e) { document.getElementById("msg").textContent = "Couldn't start the app: " + e.message; });
+})();
+</script>
+</body>
+</html>
